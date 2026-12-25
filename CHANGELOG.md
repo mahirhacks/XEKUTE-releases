@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.7] - 2026-12-25
+
+### Fixed
+
+- A scan that reads its targets from a file does not start if the targets change
+  after the scope check, while the approval is open or the command is queued.
+
+### Removed
+
+- An unused file importer and an unused command runner.
+
 ## [0.6.6] - 2026-12-25
 
 ### Added
