@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.6.8] - 2026-12-25
+
+### Changed
+
+- XEKUTE runs on Electron 45. Support for Electron 43 ends in January 2027.
+- Saved chats, test accounts, browser data and the OpenRouter key are encrypted
+  with a data key of XEKUTE's own, which the operating system protects. Existing
+  data is converted at the first start. Version 0.6.7 and older cannot read data
+  saved from now on.
+
 ## [0.6.7] - 2026-12-25
 
 ### Fixed
