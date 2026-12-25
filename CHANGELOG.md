@@ -1,0 +1,373 @@
+# Changelog
+
+## [0.6.6] - 2026-12-25
+
+### Added
+
+- `/goal`: keep the agent working until a goal is met.
+- Queue messages while the agent works, with their images, and send any of them
+  at once with "Send now".
+- Records from recognised scanners (nmap, httpx, nuclei, ffuf and others) go
+  into the assessment when the command finishes.
+- User rules, skills and subagent profiles reach the agent and its subagents.
+- A run cut off by a crash can be continued with the Resume button.
+
+### Changed
+
+- The goal, the current checklist step and the queued messages share one box
+  above the message field.
+- Checklists have a fixed shape: the main objective on top, then analysis,
+  hypothesis, action, and a final check against the objective. Large sets, such
+  as 150 challenges, are one counted item. Only the current challenge's steps
+  are listed, and they are rewritten for each one.
+- The agent finishes one checklist step at a time. A step it cannot finish is
+  marked as an error with the reason, and it moves on to the next.
+- Search, token counting and folder scans run in a native Rust module when it
+  is built, with JavaScript versions as fallback.
+- Chats save only what changed, and both processes use less memory during and
+  after a run.
+- Any remote host a command connects to must be in scope, whichever program runs
+  it. Hosts that only appear in headers, request bodies, commit messages, notes
+  or search patterns do not count.
+- Tool downloads such as `git clone`, `pip install git+…` and `curl -O` ask once
+  per host and project. Settings › Project › Scope lists the approved hosts. Full
+  Authorization only downloads from hosts on that list.
+- Scanners can take their targets from a workspace file (`nmap -iL`, `nuclei -l`,
+  `sqlmap -r`). Every target in it is checked first.
+- Commands can use variables in URL paths, and hosts held in plain variables.
+- Commands against localhost run without a scope entry.
+- "Allow private addresses" in the project scope lets in-scope names resolve to
+  internal addresses, for company networks and labs.
+- A refused command tells the agent what to do instead.
+- "Approve for Me" no longer asks before commands that only read, such as `ls`
+  and `git status`, commands whose targets are all in scope, or downloads from
+  an approved host. Deleting, replacing files and sending local files out still
+  ask.
+- Shell commands run through a local proxy that only connects to in-scope hosts,
+  so `curl -L` and scripts cannot follow a redirect out of scope. Set
+  `HTTPS_PROXY` in the command's `env` to chain Burp or another HTTP proxy.
+- When a request made with `replay_request` is redirected out of scope, a
+  decision model reviews why the agent wants to look. An approved destination
+  is only viewed with GET or HEAD, without cookies or credentials.
+- OpenRouter models get their own reasoning back during a tool loop, and Claude
+  and Qwen models cache the system prompt and tool list.
+
+### Fixed
+
+- In-app updates and the website's download work again. They now use a public
+  downloads page. Version 0.6.5 and older need 0.6.6 installed by hand once.
+- Certain short commands and search patterns no longer freeze the app while they
+  are being checked.
+- A chat changed on disk is no longer shown in its older version on Windows.
+- A long task no longer ends without a word after 12 rounds of checklist steps.
+  A finished step counts as progress, and a run that does stop says why.
+- When several subagents finished with long reports, the main agent did not see
+  the last ones. Every report now reaches it, shortened when they are long.
+- Rate limits and server errors from OpenRouter are retried after the wait it asks
+  for, instead of failing the agent or subagent at once.
+- The main agent can see its running subagents again when it lists or inspects
+  them.
+- A subagent's report is read even when it comes with other text around it, and
+  the subagent stops as soon as it has given it.
+- Subagents finish and report in one step. Before, some models did the work and
+  then ended without sending their findings.
+- Tool calls that send a list or a number as text are read instead of refused,
+  and subagent limits written as text now reach the subagent.
+- A run no longer fails when the model that picks skills is unavailable.
+- A chat no longer hangs on "Waiting for sub-agents" after the main agent gives up
+  on reviewing their results. Messages sent then were queued and never read.
+- A follow-up or a correction to a subagent needs only the new task.
+- Subagent results reach a chat that is not open again, instead of failing with a missing function.
+- The identity list opens again when an identity has a saved session.
+- The main agent is told when a follow-up was stopped before it started.
+- A follow-up sent to a subagent that is still working no longer adds a stray
+  message to its chat.
+- A greeting or a short question answered in plain text now ends the turn at once,
+  instead of a second model call that repeated the answer.
+- The checklist step counter stays at the bottom right, and only it highlights on
+  hover and folds the list; the rows no longer do.
+- While the agent is asking a question, only the question and its options show:
+  the goal, checklist and queued messages hide under it, and the question panel
+  has no leading icon, so its text lines up with the options.
+- Stopping the agent from the message box pauses its goal, and resuming the agent
+  resumes the goal. Pausing the goal from its bar leaves the agent alone.
+- `replay_request` replaced a custom `Host` header without saying so, and refused
+  requests with an `Origin` or `Host` header that named an outside host.
+- `replay_request` could not reach in-scope private IP addresses or localhost.
+- A network block was in scope when only its first address was, so
+  `nmap 10.0.0.0/8` passed with 10.0.0.0/24 in scope.
+- `web_research` could read pages on excluded hosts.
+- Commands could reach hosts outside the scope through programs other than the
+  known scanners, through less common domain endings, or with `nmap -v`.
+- More ways of wiping the workspace are blocked, such as `git clean -fdx`,
+  `Get-ChildItem | Remove-Item -Recurse` and deletes from inline scripts.
+- XEKUTE no longer starts the previous task by itself at launch.
+- A chat that was never saved no longer shows a missing-memory warning.
+- Reloading the window keeps a running task and its open questions connected.
+- A finished checklist no longer blocks the agent from reporting a goal as met.
+- A run no longer ends while checklist steps are still open, for example right
+  after the agent says it will now write a report.
+- Small mistakes in a checklist call are corrected instead of rejected, and the
+  next step starts by itself.
+- The chat shows the final answer instead of an earlier announcement.
+- The context meter shows the limit of the model that is running, not of the one
+  picked for the next message.
+- Changing a model's context limit applies to agents already running on it, before
+  their next model call.
+- At 90% of the context window the chat is always summarized before the next model
+  call. Before, ejecting old blocks could take the place of the summary.
+- Blocks are ejected only as the first step of a summary, and only those the
+  summarizer could not read. The summary shows as one block that replaces the
+  blocks merged into it.
+- Closing or deleting the last chat no longer leaves its goal and queued messages
+  above the message field of the next chat.
+- Rejected tool calls count toward the context window, so the summary at 90% no
+  longer comes too late.
+- An unchanged context is saved again when its last save failed.
+- Health checks of a running command no longer pile up on a busy PC. Each one
+  starts a PowerShell, and overlapping checks could slow down the whole PC.
+
+## [0.6.5] - 2026-10-25
+
+### Added
+
+- Agent-owned checklists, decision-model skill selection, skill-load activity,
+  and interrupted-run resume controls.
+- Browser action deadlines, dismissible browser notices, and on-demand editor,
+  terminal, highlighting, and diagram loading.
+- Adversarial hostname and malicious-markup regression tests.
+
+### Fixed
+
+- Checklist sequencing, steering-message ordering, duplicated streamed content,
+  context accounting, and long-run checkpoint persistence.
+- Wildcard scope consistency across browser and backend tool paths.
+- Browser tab scrolling, native view bounds, startup visibility, DevTools
+  lifecycle, and maximize/restore state.
+- Diagram labels removed by SVG-only sanitization.
+- Production verification on clean checkouts and packaging failure propagation.
+
+### Changed
+
+- Refresh checklist visuals, navigation, Settings toggles, and panel icons.
+- Update security-sensitive runtime and build dependencies and pin production
+  workflow actions to commit SHAs.
+
+## [0.6.4] - 2026-10-20
+
+This release refreshes the update prompt and the empty project panel, and
+fixes the File menu and lost keystrokes after creating a file.
+
+### Changed
+
+- Redesign the update prompt with 6px corners, gray 4px buttons, the offered
+  version, a flat download bar with a close button, and a check icon on
+  completion.
+- Use gray, evenly spaced buttons in the No Project Open and assessment setup
+  panels.
+
+### Fixed
+
+- Disable File > Create New File, Create New Folder, Save File and Close
+  Editor until a project or an editor is open.
+- Keep keyboard focus in a newly created file, and stop background explorer
+  refreshes from moving focus out of the editor or chat.
+
+## [0.6.3] - 2026-10-20
+
+This release lets the agent sign in with the project's test accounts without
+seeing their secrets, fixes three interface bugs, and splits the renderer into
+feature modules.
+
+### Added
+
+- Test account variables. The agent's project context lists each saved
+  account's label, role, username and `{{account.<id>.username}}`,
+  `{{account.<id>.password}}` and `{{account.<id>.cookie}}` variables. A
+  variable in any tool input is replaced by the stored value only when the
+  tool runs; approvals, the audit log and the transcript keep the variable.
+- Tool results mask the project's stored passwords and cookies as their
+  variables, including URL-encoded, form-encoded and HTTP Basic forms. An
+  unknown account or unsaved field fails the tool call.
+
+### Fixed
+
+- Keep the embedded browser visible under menus and popovers by showing a
+  frozen snapshot until the overlay closes.
+- Make the Settings > Project section navigation opaque.
+- Keep the question card icon at the top left on multi-line prompts.
+
+### Changed
+
+- Split the renderer composition root into feature modules under
+  `src/ui/features` and `src/ui/core`, with shared state in `appState`.
+  Renderer tests load code by declaration name, and the production gate
+  checks every renderer module.
+
+## [0.6.2] - 2026-10-19
+
+This release hardens long-running agent sessions, project switching,
+persistence, filesystem access, and proxy lifecycle behavior.
+
+### Fixed
+
+- Preserve the correct context and steering state when summarization is
+  interrupted, retried, continued, or recovered after an application restart.
+  Superseded model responses and queued tool actions cannot execute against
+  an older task revision.
+- Recover matching checkpoint and active-ledger state after partial writes
+  or corruption. Keep the previous valid checkpoint available and prevent
+  duplicate replay of conversation content already included in a checkpoint.
+- Prevent stale project loads, file trees, directory maps, profiles,
+  identities, guidance, and WebClone responses from replacing the active
+  project's UI, including when switching from A to B and back to A.
+- Keep manual saves and autosaves bound to their original project and form
+  snapshot. Drain queued saves across projects, reject superseded account
+  writes, and report rejected save requests without unhandled rejections.
+- Prevent an older profile-save response from overwriting a newer profile,
+  changing the current status, or starting stale identity and proxy refreshes.
+- Persist canonical hypothesis, checklist, and evidence files through a
+  durable artifact transaction journal. Include the derived project index
+  in the transaction and recover committed state after a restart.
+- Preserve committed artifact IDs and cached state when journal cleanup
+  fails. Refuse to discard a transaction that already has a durable journal.
+  Roll back transaction-owned changes on recovery conflicts while preserving
+  conflicting external edits and quarantining the journal.
+- Reject symlink and junction escapes in workspace file mutations, WebClone
+  reads and builds, traffic storage, artifact destinations, and artifact
+  transaction directories.
+- Bind traffic reads, appends, and deletions to a validated open file
+  descriptor so a swapped log path cannot redirect access to a symlink target.
+- Apply assessment exclusions even when no positive allowlist is configured.
+  Late traffic writes no longer recreate a project that has been removed.
+- Prevent an asynchronous credential save from resurrecting an identity
+  deleted while the save was in progress.
+- Recover project profiles from a valid backup when the primary file is
+  missing or corrupt, and preserve the known-good backup during recovery.
+- Serialize proxy configuration changes so an older request cannot replace
+  a newer project configuration. Cancel pending listener starts when stopped
+  and prevent an earlier listener instance from reviving after a restart.
+- Format IPv6 loopback proxy addresses correctly for browser launches.
+- Reject private and loopback IPv4-mapped IPv6 addresses and IPv6
+  documentation ranges at the public-target scope boundary.
+- Finish terminating detached POSIX process groups even when their root
+  process exits after SIGTERM.
+- Allow repeated references to the same memory identity object while still
+  rejecting actual cyclic structures.
+
+### Changed
+
+- Remove the unused bundled BGE model, transformer dependency, and ONNX
+  runtime tree. Remove the retired model-asset verification and packaging
+  rules. Package verification now rejects these obsolete runtime assets.
+- Add regression coverage for interrupted and restarted sessions, partial
+  artifact commits, project-switch races, save ordering, proxy lifecycle
+  changes, and filesystem escapes.
+- Publish version-specific release notes from the repository alongside the
+  Windows installer and updater assets.
+
+### Known limitations
+
+- XEKUTE remains an alpha product. Artifact files follow a single-writer
+  contract; an unrelated external process can still race the final
+  hash-check and rename window when editing the same canonical file.
+- The runtime dependency audit reports two low-severity advisories through
+  Mermaid and KaTeX. The available automated remediation requires a breaking
+  Mermaid major-version upgrade.
+
+## [0.6.1] - 2026-10-19
+
+- Upgrade Tier 1 checkpoint summarization for long engagements
+- Context summarization, block release and memory saving hardening
+
+## [0.6.0] - 2026-10-18
+
+- Square off tabs and tighten tab spacing
+- Native browser workspace, chat images, safer updates
+
+## [0.5.5] - 2026-10-09
+
+Fixes the immediate startup crash in the Windows v0.5.4 installer. The required crypto library is now bundled in the app rather than linked to a path on the build machine.
+
+The installer also includes the compiled UI. New build checks verify the packaged dependencies, archive links, and UI files before publishing an installer. The pinned sharp dependency receives a security patch.
+
+If v0.5.4 cannot open, download XEKUTESetup.exe from this release and run it to update your existing installation to v0.5.5.
+
+Validation includes 795 passing tests, production and native dependency checks, the high-severity runtime audit gate, archive validation, and an isolated packaged-app startup check.
+
+## [0.5.4] - 2026-10-05
+
+- Let the orchestrator spawn a batch of sub-agents and wait
+- Resolve CodeQL file-system race in search_workspace
+- Improve agent terminals and chat workflows (0.5.4)
+
+## [0.5.3] - 2026-09-16
+
+- Agent authority, terminal supervision, chat UI
+
+## [0.5.2] - 2026-08-31
+
+- Persist interceptor captures as v0.5.1
+- Isolate Tier 2 memory and close agent terminals
+
+## [0.5.1] - 2026-08-31
+
+No notes were written for this version.
+
+## [0.5.0] - 2026-08-31
+
+- Ship special skills and v0.4.1 UI updates
+- Ship artifact-driven investigation state as v0.5.0
+
+## [0.4.1] - 2026-08-24
+
+No notes were written for this version.
+
+## [0.4.0] - 2026-08-23
+
+- Revamp UI and add advanced workspace search
+
+## [0.3.2] - 2026-08-21
+
+- Show current version in Updates
+
+## [0.3.1] - 2026-08-21
+
+### Updater hotfix
+
+v0.3.1 packages the required `resources/app-update.yml` configuration and adds guarded download-error handling, preventing the missing-config failure that affected older builds.
+
+If an existing v0.2.9 installation still reports **Update failed**, run the v0.3.1 installer once from the download below. After that bootstrap, subsequent in-app updates use the packaged updater configuration.
+
+### Assets
+
+The release includes the Windows installer, blockmap, `latest.yml`, SHA-256 checksums, and SBOM.
+
+## [0.3.0] - 2026-08-21
+
+- Ground-truth context capsules and compaction
+
+## [0.2.9] - 2026-08-20
+
+- Stable updates and agent workflows
+
+## [0.2.8] - 2026-08-19
+
+- Actually quit and install after the toast
+
+## [0.2.7] - 2026-08-18
+
+- Release security documentation
+- Complete Electron 43.4.0 dependency update
+
+## [0.2.6] - 2026-08-18
+
+No notes were written for this version.
+
+## [0.2.3] - 2026-08-18
+
+- Add first-run installer flow
+
+## [0.2.2] - 2026-08-18
+
+No notes were written for this version.
