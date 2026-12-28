@@ -1,5 +1,72 @@
 # Changelog
 
+## [1.0.0] - 2026-12-28
+
+### Added
+
+- The files in `.xekute/project_info` update themselves: after every second round
+  of an Agent run and whenever a run ends. They take in the project settings,
+  captured traffic, scanner results and what the agent learned. A run that used
+  tools is followed by one extra request to its model.
+- `project_info/endpoints.md` lists each endpoint with its URL, parameters,
+  responses and the kind of credentials sent. Parameter values are never stored.
+- The chat shows every screenshot the agent takes: a "Took screenshot" row with
+  a thumbnail of the picture the model was given. Click it to open the picture and
+  zoom. Screenshots taken close together share a row. Reopened chats show them again.
+- The agent can capture a chosen part of a long page or the page to its end, up to
+  6000 pixels at a time, and can take a picture of an address in one step. An
+  address follows the same scope and approval rules as opening it.
+- The skill router also picks from your own skills, next to the built-in ones, for
+  the main agent and its subagents. It runs with OpenRouter models.
+- The terminal has a history button. It lists the commands you ran in PowerShell and
+  the ones the agent ran, with their results, and can search them or type one
+  again. Yours are saved encrypted for each project and can be cleared.
+
+### Changed
+
+- The File, Edit, View and Help menus match the rest of the app. View ticks what
+  is shown, Settings moved to File, and an open menu follows the mouse.
+
+### Fixed
+
+- The Edit menu works in the chat box, files and other fields. Paste did nothing,
+  and no item worked in a file. Items that cannot do anything are greyed out.
+- Ctrl+W closes the open tab, as the menu says.
+- Creating a project says why when it fails. It used to look as if nothing
+  happened. A new project gets a name that is still free.
+- Switching projects closes the files of the other project and keeps a file with
+  unsaved changes in view. It used to disappear.
+- Switching to Ollama works. XEKUTE looked for it on port 11435 instead of 11434,
+  went back to OpenRouter after Ollama was chosen, and asked for the OpenRouter
+  model. The installed models that can chat are now offered right away, and each
+  provider keeps its own model.
+- `OLLAMA_HOST` can leave out `http://` and the port, as in Ollama itself.
+- With Auto context, Ollama models use up to 32K tokens instead of their maximum,
+  which filled the memory. A larger context can be chosen in the model menu.
+- The open chat always uses the model shown under it.
+- The Ollama settings are simpler: one address, one connection test and no second
+  switch for the provider. Another address can be typed again; its switch used to
+  turn itself off. "Saved" labels no longer show when nothing is saved.
+- The notifications look like the rest of the app, and Clear only shows when there is
+  something to clear.
+- The agent icon is the >< sign from the XEKUTE logo, everywhere in the app.
+- The narrow Settings sidebar keeps its icons in the middle.
+- Switching a model on or off leaves it in its place in Settings. Enabled models
+  move to the top the next time the page is opened.
+- Small Ollama models answer a greeting with one short reply instead of starting
+  tools and checklists, and a question ends with its first answer.
+- Background work, such as project notes, no longer makes Ollama reload the model
+  after every message, and it and greetings skip the model's thinking.
+- An Ollama model is asked once, not up to 12 times, whether its answer is final.
+- A run goes on without a checklist after three failed attempts to create one.
+- A model that ends its turn without giving an answer is asked once for it.
+- The agent's browser and the Interceptor work when another program, such as Burp
+  Suite, has port 8080. They take a free port and the Interceptor shows which.
+- Agent screenshots no longer fail with "The browser viewport is empty" when the
+  browser tab was never shown.
+- A project fact that contains `|` no longer gains a backslash each time its file
+  is rewritten.
+
 ## [0.6.8] - 2026-12-25
 
 ### Changed
