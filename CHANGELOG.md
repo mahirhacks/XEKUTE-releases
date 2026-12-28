@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.1] - 2026-12-28
+
+### Changed
+
+- The + button in the terminal asks which shell to open. The arrow next to it is gone.
+- The terminal history is a small popup with a search field. A past command opens in
+  the terminal with its result. Commands of yours and of the agent share one list.
+- With no project open, the sidebar shows only the icon and the two buttons.
+
+### Fixed
+
+- XEKUTE no longer crashes at times when it is closed with terminals open. On a new
+  installation, a crash in the first seconds could make saved data unreadable.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added
