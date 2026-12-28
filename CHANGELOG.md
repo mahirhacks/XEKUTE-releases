@@ -1,5 +1,100 @@
 # Changelog
 
+## [1.0.2] - 2026-12-29
+
+### Added
+
+- Find in the terminal with Ctrl+F, with match case, whole word and regular
+  expressions.
+- A right-click menu in the terminal: copy, paste, select all, find, clear, split and
+  close. On a link it can also open or copy the link.
+- Ctrl+click opens web addresses in the default browser, and file paths such as
+  `src/app.js:42` in the editor at that line.
+- A file dropped on the terminal types its path, quoted for the shell in use.
+- Terminals can be renamed (double-click the tab) and given a colour and an icon
+  (right-click the tab).
+- Keys for scrolling (Shift+Page Up and Page Down, Ctrl+Home and End) and for the text
+  size of the terminal (Ctrl+Plus, Minus and 0, or Ctrl and the mouse wheel).
+- Copy command, Copy output and Rerun in the right-click menus of the terminal and its
+  tabs, for PowerShell and for commands of the agent. A command of the agent runs again
+  in a new terminal.
+- Ctrl+Up and Ctrl+Down go from command to command in PowerShell.
+- The command stays on top of the terminal while its long output is scrolled.
+- Split terminals have a thin line between them. Drag it, or press Alt+Shift+Left and
+  Right, to change their widths. Double-click it for equal widths.
+- Join and Unsplit in the right-click menus of the terminal and its tabs.
+- Open terminals come back after a restart, with their text, name, colour, splits and
+  folder. The text is encrypted on disk. Programs that were running do not start again.
+- The + menu lists the Linux systems of WSL. It can add any other shell and choose the
+  default one.
+- Open in Terminal in the right-click menu of files and folders.
+- A terminal can move into a tab of the editor and back. Its tab can also be dragged
+  into the workspace, where it opens beside the file in use, and dragged back.
+- AI mode in the search bar. Press the XEKUTE button, write what you are looking for,
+  and a small agent of its own turns it into a search command and runs it. The outline
+  of the bar is red and blue while this is on.
+- Helper agents in Settings, under Agents: the model for small jobs, which for now is the
+  AI search. They always use the least reasoning the model allows.
+- `/help` in the search bar lists all search commands.
+- Permissions in Settings: what Full Authority, Ask for Approval and Approve for me
+  allow, ask about or block, for commands, files, requests, the browser, web research
+  and MCP tools. Rules can be added for one mode or all: deterministic ones match an
+  action and its text, dynamic ones are a condition in your own words that a model
+  checks. When the model is unsure or cannot answer, you are asked.
+- Terminal settings: font, text size, cursor, lines to keep, copy on select, whether
+  terminals come back after a restart, and the ones below.
+- PowerShell suggests past commands of the project, files and folders while you type.
+  Down chooses one, Tab types it. Nothing runs by itself.
+- Terminals are drawn by the graphics card where there is one, which keeps long and
+  fast output smooth.
+- Emoji and wide characters such as Chinese ones keep the lines of the terminal straight.
+- Programs can print pictures into the terminal once "Show pictures" is switched on.
+- The editor's right-click menu and the command palette can run the selected text or the
+  open file in the terminal. Running a file again uses the same terminal.
+
+### Changed
+
+- Test accounts have short names for the agent: `{{username1}}`, `{{password1}}` and
+  `{{cookie1}}`. The number is the one in the account's title, and it stays the same when
+  another account is deleted. The agent no longer sees usernames.
+- XEKUTE asks before the agent writes a real password or cookie of a test account into a
+  file, also with Full Authorization. Once you allow it, the same chat can edit that file
+  again without asking.
+- A test account is saved when you leave a field, apart from the other project settings.
+- The dropdowns in the settings look like the other menus of the app.
+- Settings have a new look: one column in the middle, even rows with thin lines, smaller
+  switches without colour, and matching icons and buttons on every page.
+- The search bar shows its results in rounded rows, with their number and the keys below.
+- The workspace search is much faster. It is now part of XEKUTE's own Rust module, so it no
+  longer needs ripgrep to be installed. It shows the first match in each file, 25 at a time,
+  and finds more when you scroll to the end. Recorded traffic comes after your own files,
+  and text files of up to 64 MB are searched instead of 5 MB.
+- "Approve for me" no longer asks before the agent looks at a command it already started.
+- Pasting several lines into the terminal asks first, because the shell runs each line
+  as it arrives. A single line waits for Enter.
+- Closing a terminal asks first when something is still running in it.
+- Every popup has the same look: dialogs, the command palette and search, right-click
+  menus, the help guide, the editor's own menus and find box. Buttons are white and
+  gray, and only those that delete or stop something have a red accent.
+- The close button of a terminal tab is a trash icon that shows only under the mouse.
+- Escape closes the approval and chat mode menus.
+- The last row of the history popups has rounded corners under the mouse.
+
+### Fixed
+
+- Test account fields no longer lose the focus and the typed text after a short pause.
+  A pause could also save only a part of the password.
+- A half-filled test account no longer stops the other project settings from being saved.
+- The agent is told about the test accounts when the project has very long settings.
+- Passwords with quotes or dollar signs reach commands unchanged.
+- The report of a command that finishes later hides stored passwords and cookies.
+- Making the terminal panel taller no longer wipes some of the older output.
+- Alt+Left and Alt+Right move one terminal at a time instead of two.
+- Leaving a file while it still loads no longer marks it as changed and empty.
+- A PowerShell terminal whose prompt was replaced no longer counts as busy forever.
+- Deleting a test account asks in XEKUTE's own dialog instead of a plain system box.
+- The text of the help guide no longer breaks into separate lines at bold words.
+
 ## [1.0.1] - 2026-12-28
 
 ### Changed
