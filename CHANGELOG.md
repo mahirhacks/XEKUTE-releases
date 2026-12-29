@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.0] - 2026-12-29
+
+### Changed
+
+- A new installer that looks like XEKUTE: one window, one click, and the logo shows the
+  progress. It updates an older version, asks an open XEKUTE to close instead of ending it,
+  and says what is wrong when the disk is full, a file is blocked or the download is damaged.
+- The installer never takes a folder with your own files in it. Before, removing XEKUTE from
+  such a folder could also remove those files.
+
 ## [1.0.4] - 2026-12-29
 
 ### Fixed
