@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.2] - 2026-12-29
+
+### Changed
+
+- Uninstalling XEKUTE now has the same window as the installer. It keeps your chats, settings
+  and keys unless you choose to delete them too, and your project folders stay.
+- It asks an open XEKUTE to close instead of ending it, removes nothing while another program
+  uses its files, and warns when your own files are in the folder of XEKUTE.
+- Uninstalling also removes downloaded updates, which stayed on the disk before.
+
 ## [1.1.1] - 2026-12-29
 
 ### Fixed
