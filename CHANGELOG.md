@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1] - 2026-12-29
+
+### Fixed
+
+- The buttons in the installer of 1.1.0 did nothing when they were clicked with the mouse.
+  Updates inside XEKUTE were not affected.
+
 ## [1.1.0] - 2026-12-29
 
 ### Changed
