@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4] - 2026-12-29
+
+### Fixed
+
+- Install and Clear in the notifications did nothing with a real mouse click, because Windows took
+  them for a part of the title bar.
+
 ## [1.0.3] - 2026-12-29
 
 ### Added
