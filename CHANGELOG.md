@@ -1,5 +1,58 @@
 # Changelog
 
+## [1.0.3] - 2026-12-29
+
+### Added
+
+- The AI switch in the browser hands the page over for real. The agent is told which page it
+  has, a bar under the address takes your instruction and shows what the agent is doing, and
+  a page you take back is off limits for it.
+- Chrome's developer tools beside or under the page: elements, console, network,
+  application, sources and the rest (F12, or the browser's menu).
+- Page source, find in page, zoom, print, save as PDF or web page, save a picture of the
+  page, phone and tablet sizes, mute, duplicate and reopen a tab, and clear a site's data.
+- History, bookmarks and suggestions in the address bar, encrypted and kept per project.
+  Plain words in the address bar search the web.
+- A right-click menu in pages and on tabs, and Chrome's keyboard shortcuts.
+- Your own downloads go to the Downloads folder. A page asks before it uses your location,
+  camera, microphone or notifications, and never while the agent has it.
+- The agent can fill a whole form at once, wait for a text, and read a page's source,
+  network requests, console and storage.
+- Search filters for every day: `type:` for code, documents, images or an extension,
+  `in:` for a folder, `secret:jwt` for one kind of secret, and `/a pattern/` for a regular
+  expression.
+
+### Changed
+
+- The workspace search takes words in any order and looks in file names, folders and text at
+  once. The best match comes first, small words such as "the" do not count, and when no file
+  has every word it shows the closest ones and says so. What XEKUTE writes by itself comes
+  last.
+- `file:` and `path:` match a part of a name, so `file:report` is enough.
+- The AI search picks words, others that mean the same and the kind of file, instead of
+  writing a command. A filter that nothing passes is left out, and the search says so.
+- Search results show the name of the file first, then its folder. A document or picture
+  opens in the app that your system has for it.
+- What the agent does with a page is now written in Rust, without Playwright. It gets a short
+  text of the page, and after each action only what changed. In our test a click takes about
+  0.05 to 0.3 seconds instead of 1 to 2, with a much shorter answer to the model.
+- A simpler browser: slimmer tabs, one address field, one menu, and `+` opens a tab at once.
+- The search in the settings finds single settings, not only pages, and opens the page at
+  that setting. Its icon makes room for the text once you type.
+- Search fields have the same cross as the rest of the app.
+
+### Fixed
+
+- The AI search for a report found nothing, because names of files were not searched.
+- Certificates are checked with node-forge 1.5.0, which closes several security holes in how
+  certificates are read and verified.
+- Filters such as `status:500` no longer read every text file, which could take longer than 45
+  seconds in a large project.
+- Installing an update from its notification shows the progress there. Before, the message
+  could be hidden behind a page in the browser, or stay at "Downloading update" for good when
+  the update check had failed. The notification now stays until the update is installed, says
+  what went wrong and can be tried again.
+
 ## [1.0.2] - 2026-12-29
 
 ### Added
