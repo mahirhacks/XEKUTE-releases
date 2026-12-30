@@ -1,5 +1,59 @@
 # Changelog
 
+## [1.2.0] - 2026-12-30
+
+### Changed
+
+- You can use a browser page while the AI has it: click, type, and use the address bar. When you
+  change something while the AI works, it gets that with a picture at its next step, and the chat
+  shows "Observed browser". Nothing is sent when the AI is not working. The picture needs an
+  OpenRouter model that accepts images.
+- The AI clicks into fields and types key by key, and sends a form with its button.
+- The browser has no prompt bar of its own any more. Tell the AI what to do in the chat, which
+  also lists what it does on the page.
+- The agent can use the tools of every MCP server you connect in the MCP tab, from your next
+  message on. No skill has to list them. The target of each call is checked against the scope,
+  and you are asked when the call does not show one. The agent is told which servers are
+  connected, and a message waits up to 20 seconds for one that is still connecting.
+- An MCP server you connected connects by itself from then on: after a restart, and when its
+  machine comes back, such as a Kali VM that starts later. Disconnect it to stop that. If its
+  entry in mcp.json changes, it waits for you to connect it again.
+- MCP servers that are started with npx or another .cmd script work on Windows, and a server
+  that ended starts again when it is needed.
+- The page no longer goes blank when XEKUTE loses the focus, for example while you take a
+  screenshot.
+- Text typed after you remove a picked "/" command is no longer yellow, and "/" opens the list
+  again.
+- Picking a second "/" command replaces the first one instead of leaving it in the text.
+- An unknown "/" command keeps what you typed, and a message can start with a path such as
+  /api/users.
+- The "/" list closes when you click somewhere else.
+- A tab that the AI controls has the moving blue and red outline of the AI search bar.
+- When the bottom panel is too narrow for its buttons, Output, Terminal, Ports and MCP move into
+  its "..." menu instead of lying under the buttons. A click on the name of the open one lists
+  them too.
+- The search box in the settings keeps its height when you make the bottom panel taller.
+
+### Added
+
+- The bottom panel has tabs: Output, Terminal, Ports and MCP.
+  - Output lists what the agent, the capture proxy, MCP servers and XEKUTE do, and what was
+    blocked for being outside the scope. It is not saved to disk.
+  - Ports lists what your terminals, the agent and XEKUTE listen on and whether other computers
+    can reach it. Open or copy a port from there, or stop its program with the cross. With "All
+    programs" that works for other programs too, but not for those of Windows. A server that was
+    started in the background is listed as well, also after its terminal or XEKUTE was closed.
+  - MCP lists your MCP servers with their status, tools and errors. Connect or disconnect them
+    there.
+- A web link in a reply opens in a new tab of the browser. Before, a click did nothing.
+- The agent is told when you stop a port or one of its commands, so it does not take that for a
+  crash or start it again.
+- The terminal has buttons to split it and to close it.
+- Ask the AI about "the current browser tab" or "the tab with YouTube open". It looks the tab up
+  in the app's own list, asks you which one when several match, and knows when you have no
+  browser tab on screen or none open.
+- When the AI wants to use a tab of yours, you choose: just look, let it control, or deny.
+
 ## [1.1.2] - 2026-12-29
 
 ### Changed
