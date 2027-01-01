@@ -1,5 +1,137 @@
 # Changelog
 
+## [1.2.1] - 2027-01-01
+
+### Added
+
+- File > New Window opens a second XEKUTE for another project, with its own agent, browser and
+  terminals. It starts with your settings. When you open a project there that another window
+  already has, that window comes to the front, and an empty new window closes.
+- Draw on a page in the browser: the pencil in the address bar shows a pen, rectangle, oval,
+  arrow, line and eraser under the page. Send puts a screenshot with your marks in the prompt.
+  It shows what you see, and more when your marks go further up or down. Nothing is sent to the
+  AI until you send the prompt.
+- Make your own subagents by asking for one in the chat. XEKUTE designs one with one
+  clear job, what it must not do, and only the tools it needs, and a box under the final message opens its settings: name, when to use it, instructions,
+  tools and model. Subagents work in every project. The gear in Settings > Rules, Skills, Subagents
+  opens them too. A subagent cannot use a tool that is off in its settings.
+- Type @ in the prompt to tag a subagent, up to 5 in one prompt.
+- A subagent does one task at a time. When the AI starts one that is still working, XEKUTE ignores
+  the second call and tells the AI so. Subagents write their own checklist, as the main agent does.
+- Resume also continues the subagents that stopped with the main agent, from where they were, also after
+  a restart. One that you stopped yourself stays stopped.
+- The chat of a subagent has no prompt, only Stop while it works. Ask the main agent to tell it
+  something: it gets your message at once while its subagents work, and passes it on.
+- A new chat opens with "What are we working on?" and buttons for context, commands and terminals.
+- The bottom panel has a Settings tab after MCP, with the operating limits and request headers of the
+  project.
+- Requests / second is now a real limit. The browser, the AI, its subagents, commands and scripts share
+  it, and XEKUTE holds them back whatever speed they ask for. Scanners that connect by themselves,
+  such as nmap and nuclei, get half of it, one at a time. A script that goes around the limit too fast
+  is stopped.
+- Request headers: headers that a program wants on every request, such as X-Bug-Bounty. They go to
+  hosts in scope only. A command without them does not start.
+- Settings > Terminal > AI commands at once sets how many commands the AI can run at the same
+  time in one chat, from 1 to 20. The others wait their turn.
+- Settings > Project > Testing windows: when you start something after the testing hours are over,
+  such as a prompt, a terminal command, a Repeater request or a page in the browser, XEKUTE says so
+  and asks if you want to continue. It asks once each time the hours end. The hours stay those of
+  the place where you typed them when you travel, and the AI is not told about them.
+- What the AI did is kept in each project, in `.xekute/audit-log.json`: every tool it used, with the
+  command or request, the checks it passed and how it ended.
+- File menu: Open Recent, Close Project, Save All, Auto Save, Show in File Explorer and Exit.
+  Auto Save saves a file a second after you stop typing, and leaves it alone when something
+  else changed it.
+- Edit menu: Find, Replace, Find in Project, Copy File Path, Encode / Decode Selection and Send
+  Selection to Chat.
+- Right-click selected text to encode or decode it (URL, Base64, HTML, hex, and JWT to read) or
+  to send it to the chat. This works in files, the prompt, chats, terminals and the Interceptor.
+- When the AI finishes, it can suggest what to send next. The suggestion shows in the empty prompt
+  in place of the usual hint. Tab puts it in the prompt, where you can change it before you send it.
+- Interceptor: Responses stops the answers of a site as well, so that you can read and change
+  them before the browser gets them.
+- Interceptor: Rules finds and replaces text in browser traffic as it passes, in the address and
+  headers or the body of requests and responses. A rule can also add a header.
+- History: a filter for text (in addresses, headers and bodies), method, status, type and
+  parameters, and a WebSocket view with the messages that pages sent and received.
+- Intruder: Stop, the time that is left, and settings for the most requests and the pause between
+  them.
+
+### Changed
+
+- The steps of the AI read as a timeline: an icon for each, a thin line through them, and at the right
+  the lines an edit changed, and the time of a command or how it failed.
+- A subagent's card shows its name, with its model and state under it.
+- New Agent is ignored while a new chat that nobody has written in is still open.
+- File and chat tabs are calmer, short names are no longer cut, the open tab stays in view, and the path shows its
+  folders. Icons choose between formatted and text for Markdown files.
+- A tab that is dropped on the open file no longer writes its path into it.
+- The agent's cursor shows on every site. It was missing where a site has strict security rules, where
+  screenshots could fail too, and after each click that opened another page.
+- A command in the chat opens what it printed. A failed one opens at its error, and test runs show how
+  many tests passed or failed.
+- A lost connection to the model shows each new attempt. When none works, Retry goes on with the same
+  task, and its subagents with it.
+- The chat shows when your answers are being taken in, and keeps the steps that you did not allow.
+- Created and Edited in the chat open the lines that changed, ten at a time. A button there opens the
+  file.
+- The descriptions of the tools that every AI request carries take about 40% less room. XEKUTE still
+  checks every limit itself, and a refused call now says what the limit is.
+- The AI can use at most 5 subagents for one message. XEKUTE stops the 6th and tells the AI.
+- A goal stays in its bar as you wrote it. XEKUTE's checks of the goal no longer show in the chat.
+- Date and time fields open a calendar in XEKUTE's own style.
+- The Interceptor, Repeater and Intruder look like the rest of XEKUTE. The three tools are tabs at
+  the top, with Clear and History beside them. Inspector is an icon next to Rules.
+- Requests and responses are coloured: methods and header names in blue, the status by its kind,
+  and JSON, HTML, form fields and cookies as well. Payload positions stand out in yellow.
+- Ctrl+F in an open file searches that file. Ctrl+Shift+F searches the project from anywhere.
+- Closing the window asks first when files have unsaved changes.
+- Requests that the Interceptor stops wait in a list until you forward or drop them. Before, only
+  the newest was shown and each one went on by itself after 60 seconds. Turning Intercept off lets
+  all of them go. Images, styles, scripts and fonts are recorded but no longer stopped.
+- History goes back to the first request of the project instead of the latest 500.
+- Intruder sends up to 1,000 requests in one attack, or up to 10,000 when you set it, instead of 25.
+  Other tools keep working while it runs.
+- The checklist is one flat list, and XEKUTE hands the AI one task at a time. The AI says what it
+  did to finish a task, or why it failed, and gets the next one. A failed task is red, with the
+  reason when you point at it. A task ticked without any work is sent back once. For many similar
+  things, such as 150 challenges, each one is a task. The AI can add, move, replace and delete
+  tasks at any time, and the run ends with the last one.
+- The AI plans and checks its work more carefully, whatever the task is. It decides beforehand how
+  the result will be checked, tests one claim at a time, looks at the real result instead of its
+  own code, fixes what it finds and checks again, and tells you what it could not check.
+- Workspace tabs: the cross is smaller and shows when the mouse is over the tab. The other tabs
+  make room while you move one, so you no longer aim for the edge of another tab.
+
+### Removed
+
+- The built-in recon and analyst sub-agent roles. Every sub-agent now gets the same tools. The
+  subagents you define yourself in Settings work as before.
+
+### Fixed
+
+- A subagent that ran several commands showed a new "Worked for" section after each one. One run is
+  one section again, also when its tab is closed and opened.
+- The AI could miss a button or field in an embedded frame of another site, such as a payment form, when
+  the browser was in the background.
+- Stop marks the main agent as stopped when it is reviewing a subagent's result, and a stopped
+  subagent is marked once.
+- Stop also ends the commands that a subagent started. They went on running.
+- After Resume, or after a message while a subagent worked, the main agent could stay busy forever, and
+  its answer could be missing from the chat.
+- With a local model, only the last of several calls to the same tool in one reply was run.
+- Sites opened for the first time on 1 January did not open in the browser, because their
+  certificate had expired when it was made.
+- After a year no https site would have opened in the browser, because the XEKUTE root certificate
+  ran out. XEKUTE now makes a new one. A browser or phone of your own has to trust the new one.
+- Asking which tools are installed, such as `command -v curl` or a loop over tool names, was refused
+  for having no target. Starting one of those tools is checked as before.
+- "Intercept responses" did nothing.
+- A site could stop opening in the browser for good when its saved certificate and key did not
+  belong together. XEKUTE now makes a new pair by itself.
+- A stopped request now shows its body, and the body can be changed.
+- Opening an entry of the history no longer replaces a request that is still waiting.
+
 ## [1.2.0] - 2026-12-30
 
 ### Changed
