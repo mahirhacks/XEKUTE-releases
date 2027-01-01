@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.2.2] - 2027-01-01
+
+### Added
+
+- The main agent can choose how hard a subagent thinks, from the effort levels that OpenRouter lists for its
+  model. The card of the subagent shows the level.
+- The main agent can pause a subagent and let it go on from its last finished step, also in a later message.
+
+### Changed
+
+- What a subagent asks comes one question at a time. The main agent answers it when it knows, and asks you
+  in its own chat when it does not. The next subagent's question comes after that answer.
+- A permission that a subagent needs is asked in the chat of the main agent too. Each prompt shows which
+  subagent asks and how many more are waiting.
+- Only the main agent pauses a subagent now, so its card and its chat have no button for that. Stop in the
+  main chat still stops all of them.
+- The chat of a subagent has its checklist in a box of its own, beside its context window.
+- The goal of a checklist is its headline, at most 120 characters, and no longer looks like a task. The tab of a subagent has its name.
+
+### Fixed
+
+- The main agent could think that a working subagent had stopped. It is now told before each step which ones
+  work, what they did last, and which have ended.
+- New work for a subagent that you had stopped failed at once.
+- A subagent that was stopped while it waited for an answer never ended.
+- The main agent's short answers to a subagent got lost.
+- A command kept running after the main agent had stopped its subagent.
+- An address that you entered while a new browser page was still opening disappeared from the address bar.
+
 ## [1.2.1] - 2027-01-01
 
 ### Added
