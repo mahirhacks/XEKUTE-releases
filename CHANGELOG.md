@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.3] - 2027-01-02
+
+### Fixed
+
+- Requests / second could be passed over HTTP/2. A script that sent many requests at the same moment was
+  counted once, and short requests after a large answer were not counted at all. Now each request counts.
+  When more would arrive at once than one second allows, XEKUTE closes the connection and tells the AI to
+  use HTTP/1.1.
+- Large downloads of scripts over HTTP/2 were slowed down by the request limit.
+
 ## [1.2.2] - 2027-01-01
 
 ### Added
